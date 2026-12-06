@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja" class="scroll-smooth">
-
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="canonical" href="https://ascent-sr.jp/news.html">
     <title>お知らせ一覧 | アセント社労士事務所</title>
     <meta name="description" content="アセント社労士事務所からのお知らせ、セミナー情報、更新情報などを掲載しています。">
@@ -15,33 +14,13 @@
     <meta property="og:site_name" content="アセント社労士事務所">
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta name="theme-color" content="#fbf8ef">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Klee+One:wght@600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;900&display=swap"
         rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: {
-                            800: '#1a202c', // Dark Navy
-                            900: '#111827', // Darker Navy
-                        },
-                        accent: {
-                            500: '#f97316', // Orange
-                            600: '#ea580c', // Dark Orange
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Noto Sans JP"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="css/home.css?v=20261207">
+    <script>document.documentElement.classList.add('js');</script>
     <!-- seo:jsonld -->
     <script type="application/ld+json">
 {
@@ -70,241 +49,121 @@
     <!-- /seo:jsonld -->
 </head>
 
-<body class="font-sans text-gray-800 antialiased bg-gray-50">
+<body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
 
-    <!-- Header / Global Menu -->
-    <header class="fixed w-full bg-white shadow-md z-50">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center gap-2">
-                    <img width="760" height="759" src="images/ascent-logo.webp" alt="アセント社労士事務所ロゴ" class="h-12 w-auto object-contain">
-                    <a href="index.html" class="font-bold text-xl md:text-2xl text-navy-900 tracking-tight">
-                        アセント社労士事務所
-                        <span class="block text-xs font-normal text-gray-500">大阪市拠点 サービス業・労務トラブル対応</span>
-                    </a>
-                </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.8M18 14.5c1.9.8 3 2.9 3 5.5"/></symbol>
+        <symbol id="i-growth" viewBox="0 0 24 24"><path d="M3 20h18M4 16l5-5 4 3 7-8M15 6h5v5"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+        <symbol id="i-clip" viewBox="0 0 22 64"><path d="M7 20v34a5 5 0 0 0 10 0V10a8 8 0 0 0-16 0v40"/></symbol>
+    </svg>
 
-                <!-- Desktop Menu -->
-                <nav class="hidden lg:flex space-x-6 items-center">
-                    <a href="index.html#home"
-                        class="text-gray-700 hover:text-accent-500 font-medium text-sm transition">ホーム</a>
-                    <a href="index.html#reasons"
-                        class="text-gray-700 hover:text-accent-500 font-medium text-sm transition">選ばれる理由</a>
-                    <a href="index.html#services"
-                        class="text-gray-700 hover:text-accent-500 font-medium text-sm transition">サービス案内</a>
-                    <a href="index.html#access"
-                        class="text-gray-700 hover:text-accent-500 font-medium text-sm transition">アクセス</a>
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+        <div class="wrap site-header__inner">
+            <a href="index.html" class="brand">
+                <img src="images/ascent-logo.webp" alt="アセント社労士事務所ロゴ" width="760" height="759">
+                <span class="brand__name">
+                    <span class="brand__jp">アセント社労士事務所</span>
+                    <span class="brand__sub">大阪市拠点・労務トラブル対応に強い</span>
+                </span>
+            </a>
 
-                    <a href="index.html#profile"
-                        class="text-gray-700 hover:text-accent-500 font-medium text-sm transition">代表プロフィール</a>
-                    <a href="index.html#blog"
-                        class="text-gray-700 hover:text-accent-500 font-medium text-sm transition">コラム</a>
-                    <a href="index.html#contact-form-anchor"
-                        class="bg-accent-500 hover:bg-accent-600 text-white px-5 py-2.5 rounded-full font-bold shadow-lg transition transform hover:scale-105">
-                        <i class="fas fa-envelope mr-1"></i> お問い合わせ
-                    </a>
-                    <a href="tel:0678783790"
-                        class="text-navy-900 hover:text-accent-500 font-bold text-sm transition whitespace-nowrap">
-                        <i class="fas fa-phone mr-1"></i> 06-7878-3790
-                    </a>
-                </nav>
+            <nav class="gnav" aria-label="グローバルナビゲーション">
+                <a class="gnav__link" href="index.html#services">サービス案内</a>
+                <a class="gnav__link" href="pricing.html">サービス・料金</a>
+                <a class="gnav__link" href="index.html#blog">労務コラム</a>
+                <a class="gnav__link" href="profile.html">代表プロフィール</a>
+                <a class="gnav__link" href="index.html#cases">改善事例</a>
+                <a class="gnav__link" href="index.html#access">アクセス</a>
+                <a class="gnav__tel" href="tel:0678783790"><svg class="icon"><use href="#i-phone"/></svg>06-7878-3790</a>
+                <a class="btn" href="index.html#contact-form-anchor"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>お問い合わせ</a>
+            </nav>
 
-                <!-- Mobile Menu Button -->
-                <div class="lg:hidden">
-                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-navy-900 focus:outline-none">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="index.html#home"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-accent-500">ホーム</a>
-                <a href="index.html#reasons"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-accent-500">アセントが選ばれる理由</a>
-                <a href="index.html#services"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-accent-500">サービス案内</a>
-                <a href="index.html#access"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-accent-500">アクセス</a>
-
-                <a href="index.html#profile"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-accent-500">代表プロフィール</a>
-                <a href="index.html#blog"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-accent-500">コラム（労務ブログ）</a>
-                <a href="index.html#contact-form-anchor"
-                    class="block px-3 py-4 mt-2 text-center rounded-md text-base font-bold bg-accent-500 text-white">お問い合わせ</a>
-                <a href="tel:0678783790"
-                    class="block px-3 py-3 rounded-md text-base font-bold text-navy-900 hover:bg-gray-50 hover:text-accent-500">
-                    <i class="fas fa-phone mr-1"></i> 06-7878-3790
-                </a>
-            </div>
+            <button class="menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+                <span class="menu-btn__bars" aria-hidden="true"><i></i></span>MENU
+            </button>
         </div>
     </header>
 
-    <main class="pt-20">
-        <!-- Hero Section -->
-        <section class="bg-navy-900 text-white py-16">
-            <div class="container mx-auto px-4 md:px-8 text-center">
-                <span class="inline-block bg-accent-500 text-white text-xs px-3 py-1 rounded-full mb-4">NEWS</span>
-                <h1 class="text-3xl md:text-4xl font-bold leading-tight max-w-4xl mx-auto">
-                    お知らせ一覧
-                </h1>
-            </div>
-        </section>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <nav aria-label="モバイルメニュー">
+            <a href="index.html">ホーム</a>
+            <a href="index.html#services">サービス案内</a>
+            <a href="pricing.html">サービス・料金</a>
+            <a href="index.html#blog">労務コラム</a>
+            <a href="profile.html">代表プロフィール</a>
+            <a href="index.html#cases">改善事例</a>
+            <a href="index.html#access">アクセス</a>
+        </nav>
+        <div class="mobile-menu__actions">
+            <a class="btn" href="index.html#contact-form-anchor"><span class="btn__text"><span class="btn__meta">CONTACT</span>お問い合わせ</span><span class="btn__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+            <a class="btn btn--paper" href="tel:0678783790"><span class="btn__text"><span class="btn__meta">平日 9:00–18:00</span>06-7878-3790</span><span class="btn__arrow"><svg class="icon"><use href="#i-phone"/></svg></span></a>
+        </div>
+    </div>
 
-        <!-- News List -->
-        <section class="py-16 bg-white">
-            <div class="container mx-auto px-4 md:px-8">
-                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-10">
-                    <ul class="space-y-6">
-                        <!-- News Item 2026.12.01 -->
-                        <li class="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
-                            <a href="news-20261201.html"
-                                class="group flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-                                <div class="flex items-center gap-4">
-                                    <span class="text-gray-500 text-sm font-medium">2026.12.01</span>
-                                    <span class="bg-navy-900 text-white text-xs px-2 py-1 rounded">お知らせ</span>
-                                </div>
-                                <p class="text-navy-900 font-bold group-hover:text-accent-500 transition flex-1">
-                                    12月のご案内｜年末調整・冬の賞与・年明けの期限
-                                </p>
-                                <span
-                                    class="text-accent-500 text-sm font-bold opacity-0 group-hover:opacity-100 transition transform translate-x-[-10px] group-hover:translate-x-0">
-                                    Read More &rarr;
-                                </span>
-                            </a>
-                        </li>
-                        <!-- News Item 2026.11.20 -->
-                        <li class="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
-                            <a href="news-20261120.html"
-                                class="group flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-                                <div class="flex items-center gap-4">
-                                    <span class="text-gray-500 text-sm font-medium">2026.11.20</span>
-                                    <span class="bg-accent-500 text-white text-xs px-2 py-1 rounded">セミナー</span>
-                                </div>
-                                <p class="text-navy-900 font-bold group-hover:text-accent-500 transition flex-1">
-                                    創業セミナーを、弁護士・税理士・社労士の3人で開きます
-                                </p>
-                                <span
-                                    class="text-accent-500 text-sm font-bold opacity-0 group-hover:opacity-100 transition transform translate-x-[-10px] group-hover:translate-x-0">
-                                    Read More &rarr;
-                                </span>
-                            </a>
-                        </li>
-                        <!-- News Item 1 -->
-                        <li class="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
-                            <a href="work-rules.html"
-                                class="group flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-                                <div class="flex items-center gap-4">
-                                    <span class="text-gray-500 text-sm font-medium">2025.11.15</span>
-                                    <span class="bg-navy-900 text-white text-xs px-2 py-1 rounded">お知らせ</span>
-                                </div>
-                                <p class="text-navy-900 font-bold group-hover:text-accent-500 transition flex-1">
-                                    就業規則見直しサポート特設サイトを公開しました
-                                </p>
-                                <span
-                                    class="text-accent-500 text-sm font-bold opacity-0 group-hover:opacity-100 transition transform translate-x-[-10px] group-hover:translate-x-0">
-                                    Read More &rarr;
-                                </span>
-                            </a>
-                        </li>
-                        <!-- News Item 2 -->
-                        <li class="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
-                            <a href="festa2025.html"
-                                class="group flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-                                <div class="flex items-center gap-4">
-                                    <span class="text-gray-500 text-sm font-medium">2025.10.22</span>
-                                    <span class="bg-accent-500 text-white text-xs px-2 py-1 rounded">セミナー</span>
-                                </div>
-                                <p class="text-navy-900 font-bold group-hover:text-accent-500 transition flex-1">
-                                    Osaka社労士フェスタで登壇します
-                                </p>
-                                <span
-                                    class="text-accent-500 text-sm font-bold opacity-0 group-hover:opacity-100 transition transform translate-x-[-10px] group-hover:translate-x-0">
-                                    Read More &rarr;
-                                </span>
-                            </a>
-                        </li>
-                        <!-- News Item 3 -->
-                        <li class="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
-                            <a href="seminar-morning.html"
-                                class="group flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-                                <div class="flex items-center gap-4">
-                                    <span class="text-gray-500 text-sm font-medium">2025.9.27</span>
-                                    <span class="bg-accent-500 text-white text-xs px-2 py-1 rounded">セミナー</span>
-                                </div>
-                                <p class="text-navy-900 font-bold group-hover:text-accent-500 transition flex-1">
-                                    「経営者モーニングセミナー」で講話いたします
-                                </p>
-                                <span
-                                    class="text-accent-500 text-sm font-bold opacity-0 group-hover:opacity-100 transition transform translate-x-[-10px] group-hover:translate-x-0">
-                                    Read More &rarr;
-                                </span>
-                            </a>
-                        </li>
-                        <!-- News Item 4 -->
-                        <li class="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
-                            <a href="certified-sr.html"
-                                class="group flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-                                <div class="flex items-center gap-4">
-                                    <span class="text-gray-500 text-sm font-medium">2025.8.28</span>
-                                    <span class="bg-navy-900 text-white text-xs px-2 py-1 rounded">お知らせ</span>
-                                </div>
-                                <p class="text-navy-900 font-bold group-hover:text-accent-500 transition flex-1">
-                                    社労士診断認証制度の認定社労士になりました
-                                </p>
-                                <span
-                                    class="text-accent-500 text-sm font-bold opacity-0 group-hover:opacity-100 transition transform translate-x-[-10px] group-hover:translate-x-0">
-                                    Read More &rarr;
-                                </span>
-                            </a>
-                        </li>
+    <main id="main">
+        <!-- お知らせを追加するときは、下の news-list の先頭に li を1つ足してください（index.html の #news にも同じ li を足し、末尾を消して3件に） -->
+        <section class="section news-page">
+            <div class="wrap">
+                <div class="news-board ruled" data-reveal>
+                    <div class="news-board__head">
+                        <p class="tab-label"><span>News</span><span>Information</span></p>
+                        <h1 class="news-board__title">お知らせ一覧</h1>
+                    </div>
+                    <ul class="news-list">
+                        <li><a href="news-20261201.html"><time datetime="2026-12-01">2026.12.01</time><span class="news-cat">お知らせ</span><span class="news-ttl">12月のご案内｜年末調整・冬の賞与・年明けの期限</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+                        <li><a href="news-20261120.html"><time datetime="2026-11-20">2026.11.20</time><span class="news-cat news-cat--event">セミナー</span><span class="news-ttl">創業セミナーを、弁護士・税理士・社労士の3人で開きます</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+                        <li><a href="work-rules.html"><time datetime="2025-11-15">2025.11.15</time><span class="news-cat">お知らせ</span><span class="news-ttl">就業規則見直しサポート特設サイトを公開しました</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+                        <li><a href="festa2025.html"><time datetime="2025-10-22">2025.10.22</time><span class="news-cat news-cat--event">セミナー</span><span class="news-ttl">Osaka社労士フェスタで登壇します</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+                        <li><a href="seminar-morning.html"><time datetime="2025-09-27">2025.09.27</time><span class="news-cat news-cat--event">セミナー</span><span class="news-ttl">「経営者モーニングセミナー」で講話いたします</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+                        <li><a href="certified-sr.html"><time datetime="2025-08-28">2025.08.28</time><span class="news-cat">お知らせ</span><span class="news-ttl">社労士診断認証制度の認定社労士になりました</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
                     </ul>
-
-                    <div class="mt-16 pt-8 border-t border-gray-100 text-center">
-                        <a href="index.html" class="text-navy-900 font-bold hover:text-accent-500 transition">
-                            &larr; トップページに戻る
-                        </a>
-                    </div>
+                    <p class="news-board__more"><a class="text-link" href="index.html">トップページへ戻る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
                 </div>
             </div>
         </section>
-
-        <!-- Footer -->
-        <footer class="bg-navy-900 border-t border-navy-800 text-gray-400 py-12">
-            <div class="container mx-auto px-4 md:px-8 text-center md:text-left">
-                <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
-                    <div>
-                        <h2 class="text-white text-xl font-bold mb-2">アセント社労士事務所</h2>
-                        <p class="text-sm">大阪のサービス業と“そこで働く人”を守る。</p>
-                    </div>
-                    <div class="flex flex-col md:flex-row gap-6 text-sm">
-                        <a href="index.html" class="hover:text-white">ホーム</a>
-                        <a href="index.html#reasons" class="hover:text-white">選ばれる理由</a>
-                        <a href="index.html#services" class="hover:text-white">サービス案内</a>
-                        <a href="privacy-policy.html" class="hover:text-white">プライバシーポリシー</a>
-                    </div>
-                </div>
-                <div class="mt-12 text-center text-xs text-gray-600">
-                    &copy; Ascent Labor and Social Security Attorney Office. All Rights Reserved.
-                </div>
-            </div>
-        </footer>
     </main>
 
-    <script>
-        // Mobile Menu Toggle
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/ascent-logo.webp" alt="" width="760" height="759" loading="lazy">
+                        <h2>アセント社労士事務所</h2>
+                    </div>
+                    <p class="footer-tag">その労務の迷いに、現場で回る答えを。</p>
+                    <p class="footer-addr">〒541-0054 大阪府大阪市中央区南本町2-3-12 EDGE本町3階<br>TEL <a href="tel:0678783790">06-7878-3790</a> ／ 平日 9:00〜18:00</p>
+                </div>
+                <nav class="footer-nav" aria-label="フッターナビゲーション">
+                    <a href="index.html">ホーム</a>
+                    <a href="index.html#lead-magnet">無料診断</a>
+                    <a href="index.html#cases">改善事例</a>
+                    <a href="index.html#reasons">選ばれる理由</a>
+                    <a href="index.html#services">サービス案内</a>
+                    <a href="pricing.html">サービス・料金</a>
+                    <a href="blog-list.html">労務コラム一覧</a>
+                    <a href="privacy-policy.html">プライバシーポリシー</a>
+                </nav>
+            </div>
+            <p class="footer-copy">&copy; Ascent Labor and Social Security Attorney Office. All Rights Reserved.</p>
+        </div>
+    </footer>
 
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
-    </script>
+    <nav class="dock" id="dock" aria-label="お問い合わせショートカット">
+        <a href="tel:0678783790"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>電話する</a>
+        <a class="dock__main" href="labor-stability-diagnosis.html" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg>5分診断（無料）</a>
+        <a href="index.html#contact-form-anchor"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>相談する</a>
+    </nav>
+
+    <script src="js/home.js" defer></script>
     <!-- 計測 -->
     <script src="js/analytics.js" defer></script>
 </body>
