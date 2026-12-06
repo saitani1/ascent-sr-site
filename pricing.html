@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Klee+One:wght@600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/pricing.css?v=20261018h">
+    <link rel="stylesheet" href="css/pricing.css?v=20261206">
     <!-- seo:jsonld -->
     <script type="application/ld+json">
 {
@@ -164,8 +164,80 @@
                         </div>
                         <div class="stack-payroll">
                             <span class="stack-payroll__tag">給与計算</span>
-                            <span><b>② と ③ は「給与計算なし／あり」から選べます</b><small>給与計算ありは、顧問料に給与計算の料金（月額12,000円＋1名800円）を加えた月額です</small></span>
+                            <span><b>② と ③ には給与計算を追加できます</b><small>月額12,000円＋1名800円。合計は、すぐ下のシミュレーターで確かめられます</small></span>
                         </div>
+                    </div>
+                </div>
+
+                <div class="sim ruled taped" id="payroll" data-sim>
+                    <div class="sim__head">
+                        <p class="tab-label"><span>Simulator</span><span>月額の目安</span></p>
+                        <h3 class="sim__title">人数を入れると、<span class="mark">月額の合計</span>がわかります</h3>
+                        <p class="sim__sub">表示は税抜の月額です。給与計算は ② ③ に追加できます。</p>
+                    </div>
+
+                    <div class="sim__inputs" data-sim-inputs hidden>
+                        <div class="sim__field">
+                            <label class="sim__label" for="sim-ins">社会保険の加入人数</label>
+                            <div class="sim__num">
+                                <button type="button" data-step="sim-ins" data-by="-1" aria-label="1名減らす">−</button>
+                                <input id="sim-ins" type="number" inputmode="numeric" min="1" max="300" value="10">
+                                <span class="sim__unit">名</span>
+                                <button type="button" data-step="sim-ins" data-by="1" aria-label="1名増やす">＋</button>
+                            </div>
+                        </div>
+                        <div class="sim__field">
+                            <span class="sim__label" id="sim-pay-label">給与計算</span>
+                            <div class="sim__seg" role="radiogroup" aria-labelledby="sim-pay-label">
+                                <label><input type="radio" name="sim-pay" value="no" checked><span>なし</span></label>
+                                <label><input type="radio" name="sim-pay" value="yes"><span>あり（② ③）</span></label>
+                            </div>
+                        </div>
+                        <div class="sim__field sim__field--pc" data-sim-pc>
+                            <label class="sim__label" for="sim-pc">給与計算の人数<small>パート・アルバイトを含む実人数</small></label>
+                            <div class="sim__num">
+                                <button type="button" data-step="sim-pc" data-by="-1" aria-label="1名減らす">−</button>
+                                <input id="sim-pc" type="number" inputmode="numeric" min="1" max="300" value="10">
+                                <span class="sim__unit">名</span>
+                                <button type="button" data-step="sim-pc" data-by="1" aria-label="1名増やす">＋</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sim__results" data-sim-results hidden aria-live="polite">
+                        <label class="sim-card" data-sim-plan="consult">
+                            <input type="radio" name="sim-plan" value="consult">
+                            <span class="sim-card__no">PLAN ①</span>
+                            <span class="sim-card__name">労務相談顧問</span>
+                            <span class="sim-card__total"><small>月額</small><b data-total></b></span>
+                            <span class="sim-card__bd" data-bd></span>
+                        </label>
+                        <label class="sim-card" data-sim-plan="procedure">
+                            <input type="radio" name="sim-plan" value="procedure">
+                            <span class="sim-card__no">PLAN ②</span>
+                            <span class="sim-card__name">手続き・労務相談顧問</span>
+                            <span class="sim-card__total"><small>月額</small><b data-total></b></span>
+                            <span class="sim-card__bd" data-bd></span>
+                        </label>
+                        <label class="sim-card sim-card--pick" data-sim-plan="partner">
+                            <input type="radio" name="sim-plan" value="partner" checked>
+                            <span class="sim-card__no">PLAN ③<em>おすすめ</em></span>
+                            <span class="sim-card__name">伴走型労務顧問</span>
+                            <span class="sim-card__total"><small>月額</small><b data-total></b></span>
+                            <span class="sim-card__bd" data-bd></span>
+                        </label>
+                    </div>
+
+                    <div class="sim__table">
+                        <p class="sim__table-title"><span>給与計算</span>② ③ に追加するときの月額（基本12,000円＋1名800円）</p>
+                        <table class="rate pay-rate">
+                            <caption class="sr-only">給与計算の人数ごとの月額（税抜）</caption>
+                            <tbody>
+                                <tr><th scope="row">給与計算の人数</th><td>5名</td><td>10名</td><td>20名</td><td>30名</td><td>50名</td></tr>
+                                <tr><th scope="row">給与計算の月額</th><td>16,000円</td><td>20,000円</td><td>28,000円</td><td>36,000円</td><td>52,000円</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="pr-note">※顧問料に、この金額を足した額が月額の合計です。給与計算の人数は社会保険の加入者数ではなく、給与計算の対象となる実人数で数えます。</p>
                     </div>
                 </div>
 
@@ -185,49 +257,13 @@
                                 <tr><th scope="row">社内書式の雛形提供</th><td><i class="yes">○</i></td><td><i class="yes">○</i></td><td class="is-pick"><i class="yes">○</i></td></tr>
                                 <tr><th scope="row">就業規則などの簡易変更</th><td><i class="yes">○</i></td><td><i class="yes">○</i></td><td class="is-pick"><i class="yes">○</i></td></tr>
                                 <tr class="ledger__add"><th scope="row">社会保険・雇用保険の手続き</th><td><i class="no">－</i></td><td><i class="yes">○</i></td><td class="is-pick"><i class="yes">○</i></td></tr>
-                                <tr class="ledger__pay"><th scope="row">給与計算</th><td><i class="no">－</i></td><td class="ledger__txt"><b>なし／あり</b><small>を選べます</small></td><td class="is-pick ledger__txt"><b>なし／あり</b><small>を選べます</small></td></tr>
+                                <tr class="ledger__pay"><th scope="row">給与計算</th><td><i class="no">－</i></td><td class="ledger__txt"><b>追加できます</b><small>月額12,000円＋1名800円</small></td><td class="is-pick ledger__txt"><b>追加できます</b><small>月額12,000円＋1名800円</small></td></tr>
                                 <tr><th scope="row">面談</th><td class="ledger__txt">必要に応じて</td><td class="ledger__txt">必要に応じて</td><td class="is-pick ledger__txt"><b>毎月訪問</b><small>（2時間程度）</small></td></tr>
                                 <tr class="ledger__fit"><th scope="row">おすすめの会社</th><td>手続きは自社で行える</td><td>手続きもまとめて任せたい</td><td class="is-pick">労務管理全体を整えたい</td></tr>
                             </tbody>
                         </table>
                     </div>
                     <p class="pr-note">※就業規則の新規作成・全面改定など、プランに含まれない業務は別途お見積りします。</p>
-                </div>
-
-                <div class="headcount" data-headcount hidden>
-                    <p class="headcount__q"><span class="hand-num">?</span>条件を選ぶと、各プランの月額がわかります</p>
-                    <div class="headcount__row">
-                        <p class="headcount__label">社会保険の加入人数</p>
-                        <div class="headcount__chips" role="radiogroup" aria-label="社会保険の加入人数">
-                            <label><input type="radio" name="band" value="b1" checked><span>1～5名</span></label>
-                            <label><input type="radio" name="band" value="b2"><span>6～10名</span></label>
-                            <label><input type="radio" name="band" value="b3"><span>11～20名</span></label>
-                            <label><input type="radio" name="band" value="b4"><span>21～30名</span></label>
-                            <label><input type="radio" name="band" value="b5"><span>31～50名</span></label>
-                            <label><input type="radio" name="band" value="b6"><span>51～75名</span></label>
-                            <label><input type="radio" name="band" value="b7"><span>76名以上</span></label>
-                        </div>
-                    </div>
-                    <div class="headcount__row">
-                        <p class="headcount__label">給与計算</p>
-                        <div class="headcount__chips" role="radiogroup" aria-label="給与計算">
-                            <label><input type="radio" name="payroll" value="no" checked><span>なし</span></label>
-                            <label><input type="radio" name="payroll" value="yes"><span>あり（② ③）</span></label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pay-formula" id="payroll">
-                    <p class="pay-formula__tag"><span>給与計算</span>② ③ で「給与計算あり」を選んだ場合、顧問料に次の料金が加わります</p>
-                    <p class="pay-formula__eq">
-                        <span class="pay-formula__term"><small>基本料金</small><b>12,000<i>円</i></b></span>
-                        <span class="pay-formula__op">＋</span>
-                        <span class="pay-formula__term"><small>1名あたり</small><b>800<i>円</i></b><em>× 給与計算の人数</em></span>
-                        <span class="pay-formula__op">＝</span>
-                        <span class="pay-formula__term pay-formula__term--sum"><small>給与計算の料金</small><b>月額</b></span>
-                    </p>
-                    <p class="pay-formula__ex">例：給与計算の対象が10名なら、12,000円＋800円×10名＝<b>月額20,000円</b></p>
-                    <p class="pr-note">※「1名」は社会保険の加入者数ではなく、給与計算の対象となる実人数です。</p>
                 </div>
 
                 <div class="plans">
@@ -237,12 +273,11 @@
                         <h3 class="plan__name">労務相談顧問</h3>
                         <p class="plan__adds plan__adds--base">ベース：労務相談・情報提供・課題確認・雛形</p>
                         <p class="plan__catch">労務の相談は、なんでもOK</p>
-                        <p class="plan__price"><small>月額</small><b data-plan-price>16,000円～</b><span class="plan__band" data-plan-band></span></p>
+                        <p class="plan__price"><small>顧問料（月額）</small><b data-plan-price>16,000円～</b><span class="plan__band" data-plan-band></span></p>
                         <p class="plan__fit">手続きは自社で行える会社に</p>
                         <p>労働・社会保険の手続きは自社で行いながら、労務管理について継続的に相談したい会社向けのプランです。</p>
-                        <p>採用から退職までの疑問だけでなく、問題社員、休職、ハラスメント、労働時間など、判断に迷いやすい問題を社労士に相談できます。法改正などの情報提供や労務課題の確認、社内書式の雛形提供も含まれ、面談は必要に応じて行います。</p>
                         <table class="rate">
-                            <thead><tr><th scope="col">社会保険の加入人数</th><th scope="col">月額料金（税抜）</th></tr></thead>
+                            <thead><tr><th scope="col">社会保険の加入人数</th><th scope="col">顧問料（月額・税抜）</th></tr></thead>
                             <tbody>
                                 <tr data-bands="b1"><td>1～5名</td><td>16,000円</td></tr>
                                 <tr data-bands="b2"><td>6～10名</td><td>20,000円</td></tr>
@@ -253,7 +288,8 @@
                             </tbody>
                         </table>
                         <details class="plan__more">
-                            <summary>含まれるサービス（9項目）</summary>
+                            <summary>くわしい説明と含まれるサービス（9項目）</summary>
+                            <p class="plan__more-text">採用から退職までの疑問だけでなく、問題社員、休職、ハラスメント、労働時間など、判断に迷いやすい問題を社労士に相談できます。法改正などの情報提供や労務課題の確認、社内書式の雛形提供も含まれ、面談は必要に応じて行います。</p>
                             <ul class="checks-list">
                                 <li>電話・メール・チャットによる労務相談（内容を問わずご相談いただけます）</li>
                                 <li>雇用契約、労働時間、休日・休暇に関する相談</li>
@@ -266,38 +302,33 @@
                                 <li>必要に応じた面談</li>
                             </ul>
                         </details>
-                        <p class="plan__nopay">給与計算は ② ③ でお選びいただけます</p>
                         <p class="pr-note">※各種手続き、給与計算、就業規則の作成・変更は含まれません。</p>
                     </article>
 
                     <!-- ② 手続き・労務相談顧問 -->
                     <article class="plan ruled" id="plan-procedure" data-plan="procedure">
                         <p class="plan__no">PLAN ②</p>
-                        <h3 class="plan__name">手続き・労務相談顧問<span class="plan__name-add">＋給与計算</span></h3>
-                        <div class="plan__variant" role="group" aria-label="給与計算の有無" hidden>
-                            <button type="button" data-set-payroll="no">給与計算なし</button>
-                            <button type="button" data-set-payroll="yes">給与計算あり</button>
-                        </div>
+                        <h3 class="plan__name">手続き・労務相談顧問</h3>
                         <p class="plan__adds">① の内容 ＋ <b>社会保険の手続き</b></p>
                         <p class="plan__catch">相談に加えて、面倒な手続きもおまかせ</p>
-                        <p class="plan__price"><small>月額</small><b data-plan-price>24,000円～</b><span class="plan__band" data-plan-band></span></p>
+                        <p class="plan__price"><small>顧問料（月額）</small><b data-plan-price>24,000円～</b><span class="plan__band" data-plan-band></span></p>
                         <p class="plan__fit">手続きもまとめて任せたい会社に</p>
                         <p>入社・退社、社会保険、雇用保険などの日常的な手続きを任せながら、労務問題についても継続的に相談できるプランです。</p>
-                        <p>手続きの負担を減らし、経営者や担当者が本来の仕事に集中できる環境をつくります。</p>
                         <table class="rate">
-                            <thead><tr><th scope="col">社会保険の加入人数</th><th scope="col" class="col-no">給与計算なし</th><th scope="col" class="col-yes">給与計算あり</th></tr></thead>
+                            <thead><tr><th scope="col">社会保険の加入人数</th><th scope="col">顧問料（月額・税抜）</th></tr></thead>
                             <tbody>
-                                <tr data-bands="b1"><td>1～5名</td><td class="col-no">24,000円</td><td class="col-yes">36,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b2"><td>6～10名</td><td class="col-no">28,000円</td><td class="col-yes">40,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b3"><td>11～20名</td><td class="col-no">36,000円</td><td class="col-yes">48,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b4"><td>21～30名</td><td class="col-no">44,000円</td><td class="col-yes">56,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b5"><td>31～50名</td><td class="col-no">56,000円</td><td class="col-yes">68,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b6"><td>51～75名</td><td class="col-no">72,000円</td><td class="col-yes">84,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b7"><td>76名以上</td><td class="col-no">個別見積り</td><td class="col-yes">個別見積り</td></tr>
+                                <tr data-bands="b1"><td>1～5名</td><td>24,000円</td></tr>
+                                <tr data-bands="b2"><td>6～10名</td><td>28,000円</td></tr>
+                                <tr data-bands="b3"><td>11～20名</td><td>36,000円</td></tr>
+                                <tr data-bands="b4"><td>21～30名</td><td>44,000円</td></tr>
+                                <tr data-bands="b5"><td>31～50名</td><td>56,000円</td></tr>
+                                <tr data-bands="b6"><td>51～75名</td><td>72,000円</td></tr>
+                                <tr data-bands="b7"><td>76名以上</td><td>個別見積り</td></tr>
                             </tbody>
                         </table>
                         <details class="plan__more">
-                            <summary>含まれるサービス（11項目）</summary>
+                            <summary>くわしい説明と含まれるサービス（11項目）</summary>
+                            <p class="plan__more-text">手続きの負担を減らし、経営者や担当者が本来の仕事に集中できる環境をつくります。</p>
                             <ul class="checks-list">
                                 <li>労務相談顧問に含まれるすべてのサービス</li>
                                 <li>入社・退社に伴う社会保険・雇用保険手続き</li>
@@ -312,7 +343,6 @@
                                 <li>電子申請の進捗管理</li>
                             </ul>
                         </details>
-                        <p class="plan__pay"><span>給与計算ありの場合</span>毎月の給与計算・賞与計算もお任せいただけます（月額12,000円＋1名800円）。</p>
                         <p class="pr-note">※就業規則、新規適用、複雑な労災給付などは別料金です。</p>
                     </article>
 
@@ -320,25 +350,21 @@
                     <article class="plan plan--pick ruled" id="plan-partner" data-plan="partner">
                         <span class="stamp plan__stamp" aria-hidden="true">Ascent Best</span>
                         <p class="plan__no">PLAN ③</p>
-                        <h3 class="plan__name">伴走型労務顧問<span class="plan__name-add">＋給与計算</span></h3>
-                        <div class="plan__variant" role="group" aria-label="給与計算の有無" hidden>
-                            <button type="button" data-set-payroll="no">給与計算なし</button>
-                            <button type="button" data-set-payroll="yes">給与計算あり</button>
-                        </div>
+                        <h3 class="plan__name">伴走型労務顧問</h3>
                         <p class="plan__adds plan__adds--pick">② の内容 ＋ <b>毎月訪問（2時間程度）</b></p>
                         <p class="plan__catch">毎月、社労士が会社に伺い、労務管理そのものを整えます</p>
-                        <p class="plan__price"><small>月額</small><b data-plan-price>40,000円～</b><span class="plan__band" data-plan-band></span></p>
+                        <p class="plan__price"><small>顧問料（月額）</small><b data-plan-price>40,000円～</b><span class="plan__band" data-plan-band></span></p>
                         <p class="plan__fit">労務管理全体を整えたい会社に</p>
                         <p><strong class="mark">アセント社労士事務所の経験と強みを、最も活用していただけるプランです。</strong></p>
                         <p>毎月1回・2時間程度の訪問を通じて、目の前の問題に対応するだけでなく、労務トラブルが起こりにくい仕組みづくりを継続的に支援します。</p>
                         <table class="rate">
-                            <thead><tr><th scope="col">社会保険の加入人数</th><th scope="col" class="col-no">給与計算なし</th><th scope="col" class="col-yes">給与計算あり</th></tr></thead>
+                            <thead><tr><th scope="col">社会保険の加入人数</th><th scope="col">顧問料（月額・税抜）</th></tr></thead>
                             <tbody>
-                                <tr data-bands="b1 b2"><td>1～10名</td><td class="col-no">40,000円</td><td class="col-yes">52,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b3"><td>11～20名</td><td class="col-no">48,000円</td><td class="col-yes">60,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b4"><td>21～30名</td><td class="col-no">56,000円</td><td class="col-yes">68,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b5"><td>31～50名</td><td class="col-no">72,000円</td><td class="col-yes">84,000円<small>＋1名800円</small></td></tr>
-                                <tr data-bands="b6 b7"><td>51名以上</td><td class="col-no">個別見積り</td><td class="col-yes">個別見積り</td></tr>
+                                <tr data-bands="b1 b2"><td>1～10名</td><td>40,000円</td></tr>
+                                <tr data-bands="b3"><td>11～20名</td><td>48,000円</td></tr>
+                                <tr data-bands="b4"><td>21～30名</td><td>56,000円</td></tr>
+                                <tr data-bands="b5"><td>31～50名</td><td>72,000円</td></tr>
+                                <tr data-bands="b6 b7"><td>51名以上</td><td>個別見積り</td></tr>
                             </tbody>
                         </table>
                         <details class="plan__more">
@@ -357,7 +383,6 @@
                                 <li>活用可能な助成金情報の提供</li>
                             </ul>
                         </details>
-                        <p class="plan__pay"><span>給与計算ありの場合</span>毎月の給与計算・賞与計算もお任せいただけます（月額12,000円＋1名800円）。</p>
                         <p class="pr-note">※就業規則の新規作成や全面改定、行政調査への立会いなどは別途お見積りします。</p>
                     </article>
                 </div>
@@ -581,12 +606,16 @@
         </div>
     </footer>
 
+    <a class="sim-bar" id="sim-bar" href="#payroll" hidden aria-label="シミュレーターに戻る">
+        <span class="sim-bar__plan" data-bar-plan></span>
+        <span class="sim-bar__total"><small>月額</small><b data-bar-total></b></span>
+    </a>
     <nav class="dock pr-dock" id="pr-dock" aria-label="お問い合わせショートカット">
         <a href="tel:0678783790"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>電話する</a>
         <a class="dock__main" href="index.html#contact-form-anchor"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>料金について相談する</a>
     </nav>
 
-    <script src="js/pricing.js?v=20261018c" defer></script>
+    <script src="js/pricing.js?v=20261206" defer></script>
     <script src="js/risk-check-motion.js?v=20261017b" defer></script>
     <!-- 計測 -->
     <script src="js/analytics.js" defer></script>

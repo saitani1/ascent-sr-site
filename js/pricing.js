@@ -1,68 +1,139 @@
 /*
  * アセント社労士事務所 — サービス・料金ページ
  * 料金表そのものは HTML に書いてあり、JS が動かなくてもすべて読めます。
- * このスクリプトは「人数・給与計算の有無を選んで比べる」補助だけを行います。
+ * このスクリプトは「人数と給与計算の有無から月額の合計を出す」補助だけを行います。
  *
- * 料金を変更するときは、HTML の表と下の PLAN_PRICES の両方を直してください。
+ * 料金を変更するときは、HTML の表（プランごとの表・給与計算の早見表）と下の PLAN_PRICES / PAYROLL_* の両方を直してください。
  */
 (function () {
     'use strict';
 
     var yen = function (n) { return n.toLocaleString('ja-JP') + '円'; };
 
-    // --- 顧問プラン：社会保険の加入人数で3プランの月額を比べる ---------------------
-    // b1:1～5名 b2:6～10名 b3:11～20名 b4:21～30名 b5:31～50名 b6:51～75名 b7:76名以上（null＝個別見積り）
+    // --- 月額シミュレーター：人数と給与計算の有無から、3プランの月額合計と内訳を出す ----------
+    // 顧問料は社会保険の加入人数の帯で決まる。[上限人数, 月額] を小さい順に。上限を超えたら個別見積り
     var PLAN_PRICES = {
-        consult:   { b1: 16000, b2: 20000, b3: 24000, b4: 32000, b5: 40000, b6: null,  b7: null },
-        procedure: { b1: 24000, b2: 28000, b3: 36000, b4: 44000, b5: 56000, b6: 72000, b7: null },
-        partner:   { b1: 40000, b2: 40000, b3: 48000, b4: 56000, b5: 72000, b6: null,  b7: null }
+        consult:   [[5, 16000], [10, 20000], [20, 24000], [30, 32000], [50, 40000]],
+        procedure: [[5, 24000], [10, 28000], [20, 36000], [30, 44000], [50, 56000], [75, 72000]],
+        partner:   [[10, 40000], [20, 48000], [30, 56000], [50, 72000]]
     };
-    var BAND_LABEL = { b1: '1～5名', b2: '6～10名', b3: '11～20名', b4: '21～30名', b5: '31～50名', b6: '51～75名', b7: '76名以上' };
-
-    // 給与計算ありの月額＝顧問料＋給与計算の基本料金（別途 1名800円）。② ③ だけが選べる
+    var PLAN_NAME = { consult: '① 労務相談顧問', procedure: '② 手続き・労務相談顧問', partner: '③ 伴走型労務顧問' };
+    // 給与計算＝基本料金＋1名あたり×給与計算の実人数。② ③ にだけ追加できる
     var PAYROLL_BASE = 12000;
+    var PAYROLL_PER = 800;
     var PAYROLL_PLANS = ['procedure', 'partner'];
 
-    var picker = document.querySelector('[data-headcount]');
-    var advisor = document.getElementById('labor-advisor');
-    if (picker) {
-        picker.hidden = false;
-        document.querySelectorAll('.plan__variant').forEach(function (v) { v.hidden = false; });
+    var feeFor = function (key, n) {
+        var rows = PLAN_PRICES[key];
+        for (var i = 0; i < rows.length; i++) if (n <= rows[i][0]) return rows[i][1];
+        return null;
+    };
+
+    var sim = document.querySelector('[data-sim]');
+    if (sim) {
+        var insEl = document.getElementById('sim-ins');
+        var pcEl = document.getElementById('sim-pc');
+        var pcField = sim.querySelector('[data-sim-pc]');
+        var bar = document.getElementById('sim-bar');
+        var pcTouched = false;
+        sim.querySelector('[data-sim-inputs]').hidden = false;
+        sim.querySelector('[data-sim-results]').hidden = false;
+
+        var num = function (el) {
+            var v = parseInt(el.value, 10);
+            if (isNaN(v) || v < 1) v = 1;
+            if (v > 300) v = 300;
+            return v;
+        };
+        var line = function (label, value, cls) {
+            return '<span' + (cls ? ' class="' + cls + '"' : '') + '>' + label + '<b>' + value + '</b></span>';
+        };
 
         var apply = function () {
-            var band = picker.querySelector('input[name="band"]:checked').value;
-            var withPayroll = picker.querySelector('input[name="payroll"]:checked').value === 'yes';
-            advisor.classList.toggle('payroll-on', withPayroll);
-            document.querySelectorAll('[data-set-payroll]').forEach(function (btn) {
-                btn.setAttribute('aria-pressed', String((btn.getAttribute('data-set-payroll') === 'yes') === withPayroll));
-            });
-            document.querySelectorAll('[data-plan]').forEach(function (plan) {
-                var key = plan.getAttribute('data-plan');
-                var price = PLAN_PRICES[key][band];
-                var addPayroll = withPayroll && PAYROLL_PLANS.indexOf(key) !== -1;
-                var out = plan.querySelector('[data-plan-price]');
-                if (price === null) {
-                    out.textContent = '個別見積り';
-                } else if (addPayroll) {
-                    out.innerHTML = yen(price + PAYROLL_BASE) + '<small class="plan__plus">＋給与計算 1名800円</small>';
-                } else {
-                    out.textContent = yen(price);
+            var n = num(insEl);
+            if (!pcTouched) pcEl.value = n;
+            var pc = num(pcEl);
+            var withPayroll = sim.querySelector('input[name="sim-pay"]:checked').value === 'yes';
+            var picked = sim.querySelector('input[name="sim-plan"]:checked').value;
+            pcField.classList.toggle('is-off', !withPayroll);
+            pcEl.disabled = !withPayroll;
+            var barTotal = '';
+
+            sim.querySelectorAll('[data-sim-plan]').forEach(function (card) {
+                var key = card.getAttribute('data-sim-plan');
+                var fee = feeFor(key, n);
+                var totalEl = card.querySelector('[data-total]');
+                var bd = card.querySelector('[data-bd]');
+                card.classList.toggle('is-selected', key === picked);
+                card.classList.toggle('is-quote', fee === null);
+                if (fee === null) {
+                    totalEl.textContent = '個別見積り';
+                    bd.innerHTML = '<span class="is-na">' + n + '名の場合はご相談ください</span>';
+                    if (key === picked) barTotal = '個別見積り';
+                    return;
                 }
-                plan.querySelector('[data-plan-band]').textContent = '（' + BAND_LABEL[band] + 'の場合）';
-                plan.querySelectorAll('tr[data-bands]').forEach(function (tr) {
-                    tr.classList.toggle('is-on', tr.getAttribute('data-bands').split(' ').indexOf(band) !== -1);
+                var total = fee;
+                var html = line('顧問料（' + n + '名）', yen(fee));
+                if (withPayroll && PAYROLL_PLANS.indexOf(key) !== -1) {
+                    total += PAYROLL_BASE + PAYROLL_PER * pc;
+                    html += line('給与計算 基本料金', yen(PAYROLL_BASE), 'is-pay');
+                    html += line('給与計算 ' + PAYROLL_PER + '円×' + pc + '名', yen(PAYROLL_PER * pc), 'is-pay');
+                } else if (withPayroll) {
+                    html += '<span class="is-na">給与計算は追加できません（② ③ のみ）</span>';
+                }
+                totalEl.textContent = yen(total);
+                bd.innerHTML = html;
+                if (key === picked) barTotal = yen(total);
+            });
+
+            // プランカード：選んだ人数の顧問料と、表の該当行を示す
+            document.querySelectorAll('[data-plan]').forEach(function (plan) {
+                var fee = feeFor(plan.getAttribute('data-plan'), n);
+                plan.querySelector('[data-plan-price]').textContent = fee === null ? '個別見積り' : yen(fee);
+                plan.querySelector('[data-plan-band]').textContent = '（' + n + '名の場合）';
+                var rows = plan.querySelectorAll('.rate tbody tr');
+                var hit = false;
+                rows.forEach(function (tr) {
+                    var m = tr.cells[0].textContent.match(/(\d+)名(以上)?$/);
+                    var on = !hit && m && (m[2] ? true : n <= Number(m[1]));
+                    tr.classList.toggle('is-on', !!on);
+                    if (on) hit = true;
                 });
             });
+
+            if (bar) {
+                bar.querySelector('[data-bar-plan]').innerHTML = PLAN_NAME[picked] + '<small>' + n + '名' + (withPayroll && PAYROLL_PLANS.indexOf(picked) !== -1 ? '・給与計算' + pc + '名' : '') + '</small>';
+                bar.querySelector('[data-bar-total]').textContent = barTotal;
+            }
         };
-        picker.addEventListener('change', apply);
-        // カード内の「給与計算なし／あり」ボタンは、上の条件と連動させる
-        document.querySelectorAll('[data-set-payroll]').forEach(function (btn) {
+
+        sim.addEventListener('input', function (e) {
+            if (e.target === pcEl) pcTouched = true;
+            apply();
+        });
+        sim.addEventListener('change', apply);
+        insEl.addEventListener('blur', function () { insEl.value = num(insEl); });
+        pcEl.addEventListener('blur', function () { pcEl.value = num(pcEl); });
+        sim.querySelectorAll('[data-step]').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                picker.querySelector('input[name="payroll"][value="' + btn.getAttribute('data-set-payroll') + '"]').checked = true;
+                var el = document.getElementById(btn.getAttribute('data-step'));
+                if (el === pcEl) pcTouched = true;
+                el.value = Math.min(300, Math.max(1, num(el) + Number(btn.getAttribute('data-by'))));
                 apply();
             });
         });
         apply();
+
+        // スマホ：シミュレーターが画面から外れ、まだ顧問の欄にいる間だけ月額を下に出す
+        var advisorEl = document.getElementById('labor-advisor');
+        var results = sim.querySelector('[data-sim-results]');
+        if (bar && advisorEl && 'IntersectionObserver' in window) {
+            bar.hidden = false;
+            var inAdvisor = false, simVisible = false;
+            var syncBar = function () { bar.classList.toggle('is-shown', inAdvisor && !simVisible); };
+            new IntersectionObserver(function (e) { inAdvisor = e[0].isIntersecting; syncBar(); }).observe(advisorEl);
+            new IntersectionObserver(function (e) { simVisible = e[0].isIntersecting; syncBar(); }).observe(results);
+        }
     }
 
     // --- ヒーロー：用紙と料金早見表が順に現れ、金額が数え上がる ------------------------
