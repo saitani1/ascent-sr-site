@@ -1,11 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="canonical" href="https://ascent-sr.jp/news-20251115.html">
     <title>就業規則見直し・作成サポート特設サイトを公開しました | アセント社労士事務所</title>
     <meta name="description" content="就業規則の見直し・作成をサポートする特設サイトを公開しました。（アセント社労士事務所のお知らせ）">
+    <meta name="theme-color" content="#fbf8ef">
     <meta property="og:title" content="就業規則見直し・作成サポート特設サイトを公開しました | アセント社労士事務所">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://ascent-sr.jp/news-20251115.html">
@@ -16,9 +17,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="images/ascent1.png">
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Klee+One:wght@600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css?v=20261207">
+    <script>document.documentElement.classList.add('js');</script>
     <!-- seo:jsonld -->
     <script type="application/ld+json">
 {
@@ -76,77 +78,129 @@
     </script>
     <!-- /seo:jsonld -->
 </head>
+
 <body>
-    <header class="header">
-        <div class="container">
-            <div class="header-logo">
-                <a href="index.html">
-                    <img loading="lazy" decoding="async" width="760" height="759" src="images/ascent1.webp" alt="アセント社労士事務所 ロゴ">
-                    <span style="font-size: 80%;">アセント社労士事務所</span>
-                </a>
-            </div>
-            <nav class="header-nav">
-                <button class="nav-toggle" aria-label="メニューを開閉する">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul>
-                    <li><a href="index.html#hero">トップ</a></li>
-                    <li><a href="index.html#news">お知らせ</a></li>
-                    <li><a href="index.html#office-overview">代表あいさつ</a></li>
-                    <li><a href="index.html#services">サービス</a></li>
-                    <li><a href="index.html#access">アクセス</a></li>
-                    <li><a href="index.html#office-overview-details">事務所概要</a></li>
-                    <li><a href="tel:0678783790" class="header-phone">06-7878-3790</a></li>
-                    <li><a href="index.html#contact" class="button-contact">お問い合わせ</a></li>
-                </ul>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.8M18 14.5c1.9.8 3 2.9 3 5.5"/></symbol>
+        <symbol id="i-growth" viewBox="0 0 24 24"><path d="M3 20h18M4 16l5-5 4 3 7-8M15 6h5v5"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+        <symbol id="i-clip" viewBox="0 0 22 64"><path d="M7 20v34a5 5 0 0 0 10 0V10a8 8 0 0 0-16 0v40"/></symbol>
+    </svg>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+        <div class="wrap site-header__inner">
+            <a href="index.html" class="brand">
+                <img src="images/ascent-logo.webp" alt="アセント社労士事務所ロゴ" width="760" height="759">
+                <span class="brand__name">
+                    <span class="brand__jp">アセント社労士事務所</span>
+                    <span class="brand__sub">大阪市拠点・労務トラブル対応に強い</span>
+                </span>
+            </a>
+
+            <nav class="gnav" aria-label="グローバルナビゲーション">
+                <a class="gnav__link" href="index.html#services">サービス案内</a>
+                <a class="gnav__link" href="pricing.html">サービス・料金</a>
+                <a class="gnav__link" href="index.html#blog">労務コラム</a>
+                <a class="gnav__link" href="profile.html">代表プロフィール</a>
+                <a class="gnav__link" href="index.html#cases">改善事例</a>
+                <a class="gnav__link" href="index.html#access">アクセス</a>
+                <a class="gnav__tel" href="tel:0678783790"><svg class="icon"><use href="#i-phone"/></svg>06-7878-3790</a>
+                <a class="btn" href="index.html#contact-form-anchor"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>お問い合わせ</a>
             </nav>
+
+            <button class="menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+                <span class="menu-btn__bars" aria-hidden="true"><i></i></span>MENU
+            </button>
         </div>
     </header>
 
-    <main>
-        <section class="news-detail-section">
-            <div class="container">
-                <h1 class="section-title">就業規則見直し・作成サポート特設サイトを公開しました</h1>
-                <p class="news-detail-date">2025年11月15日</p>
-                <p>就業規則の見直し・作成をサポートする特設サイトを公開しました。</p>
-                <p>「昔作ったまま」「ネットのひな形をほぼそのまま使っている」——<br>
-                そんな就業規則が、実は会社のリスクになっているケースが増えています。</p>
-                <p>新しいページでは、</p>
-                <ul>
-                    <li>就業規則を放置することで起こりやすいトラブル</li>
-                    <li>見直すことで得られるメリット</li>
-                    <li>かんたんなセルフチェックでリスクを確認できる仕組み</li>
-                </ul>
-                <p>をまとめています。</p>
-                <p>数分あればチェックできますので、<br>
-                「うちは大丈夫かな？」と思われたタイミングで、<br>
-                ぜひ一度ご覧ください。</p>
-                <p><a href="https://saitani1.github.io/ascent/rulebook/" target="_blank">就業規則の見直し・リスク診断ページはこちら</a></p>
-                <p><a href="news.html">お知らせ一覧へ戻る</a></p>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <nav aria-label="モバイルメニュー">
+            <a href="index.html">ホーム</a>
+            <a href="index.html#services">サービス案内</a>
+            <a href="pricing.html">サービス・料金</a>
+            <a href="index.html#blog">労務コラム</a>
+            <a href="profile.html">代表プロフィール</a>
+            <a href="index.html#cases">改善事例</a>
+            <a href="index.html#access">アクセス</a>
+        </nav>
+        <div class="mobile-menu__actions">
+            <a class="btn" href="index.html#contact-form-anchor"><span class="btn__text"><span class="btn__meta">CONTACT</span>お問い合わせ</span><span class="btn__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+            <a class="btn btn--paper" href="tel:0678783790"><span class="btn__text"><span class="btn__meta">平日 9:00–18:00</span>06-7878-3790</span><span class="btn__arrow"><svg class="icon"><use href="#i-phone"/></svg></span></a>
+        </div>
+    </div>
+
+    <main id="main">
+        <section class="section news-page">
+            <div class="wrap">
+                <article class="news-article ruled margin-line" data-reveal>
+                    <p class="tab-label"><span>News</span><span><time datetime="2025-11-15">2025.11.15</time></span></p>
+                    <h1 class="news-article__title">就業規則見直し・作成サポート特設サイトを公開しました</h1>
+                    <div class="news-article__body">
+                        <p>就業規則の見直し・作成をサポートする特設サイトを公開しました。</p>
+                        <p>「昔作ったまま」「ネットのひな形をほぼそのまま使っている」——<br>
+                        そんな就業規則が、実は会社のリスクになっているケースが増えています。</p>
+                        <p>新しいページでは、</p>
+                        <ul>
+                        <li>就業規則を放置することで起こりやすいトラブル</li>
+                        <li>見直すことで得られるメリット</li>
+                        <li>かんたんなセルフチェックでリスクを確認できる仕組み</li>
+                        </ul>
+                        <p>をまとめています。</p>
+                        <p>数分あればチェックできますので、<br>
+                        「うちは大丈夫かな？」と思われたタイミングで、<br>
+                        ぜひ一度ご覧ください。</p>
+                        <p><a href="https://saitani1.github.io/ascent/rulebook/" target="_blank" rel="noopener noreferrer">就業規則の見直し・リスク診断ページはこちら</a></p>
+                    </div>
+                    <p class="news-article__back"><a class="text-link" href="news.html">お知らせ一覧へ戻る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+                </article>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <nav class="footer-nav">
-                <ul>
-                    <li><a href="index.html#hero">トップ</a></li>
-                    <li><a href="index.html#services">サービス</a></li>
-                    <li><a href="index.html#news">お知らせ</a></li>
-                    <li><a href="index.html#office-overview">事務所概要</a></li>
-                    <li><a href="index.html#access">アクセス</a></li>
-                    <li><a href="index.html#contact-form-anchor">お問い合わせ</a></li>
-                </ul>
-            </nav>
-            <p class="copyright">&copy; 2025 アセント社労士事務所. All Rights Reserved.</p>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/ascent-logo.webp" alt="" width="760" height="759" loading="lazy">
+                        <h2>アセント社労士事務所</h2>
+                    </div>
+                    <p class="footer-tag">その労務の迷いに、現場で回る答えを。</p>
+                    <p class="footer-addr">〒541-0054 大阪府大阪市中央区南本町2-3-12 EDGE本町3階<br>TEL <a href="tel:0678783790">06-7878-3790</a> ／ 平日 9:00〜18:00</p>
+                </div>
+                <nav class="footer-nav" aria-label="フッターナビゲーション">
+                    <a href="index.html">ホーム</a>
+                    <a href="index.html#lead-magnet">無料診断</a>
+                    <a href="index.html#cases">改善事例</a>
+                    <a href="index.html#reasons">選ばれる理由</a>
+                    <a href="index.html#services">サービス案内</a>
+                    <a href="pricing.html">サービス・料金</a>
+                    <a href="blog-list.html">労務コラム一覧</a>
+                    <a href="privacy-policy.html">プライバシーポリシー</a>
+                </nav>
+            </div>
+            <p class="footer-copy">&copy; Ascent Labor and Social Security Attorney Office. All Rights Reserved.</p>
         </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <nav class="dock" id="dock" aria-label="お問い合わせショートカット">
+        <a href="tel:0678783790"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>電話する</a>
+        <a class="dock__main" href="labor-stability-diagnosis.html" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg>5分診断（無料）</a>
+        <a href="index.html#contact-form-anchor"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>相談する</a>
+    </nav>
+
+    <script src="js/home.js" defer></script>
     <!-- 計測 -->
     <script src="js/analytics.js" defer></script>
 </body>
+
 </html>

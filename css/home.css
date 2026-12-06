@@ -564,6 +564,10 @@ main { padding-top: var(--header-h); }
 .news-article__poster { margin: 1.8rem auto 0; max-width: 560px; padding: 8px; background: #fff; border: 1px solid var(--edge); box-shadow: var(--lift-1); }
 .news-article__poster img { width: 100%; height: auto; }
 .news-article__note { margin-top: 1.4rem; font-size: .8rem; color: var(--pencil); }
+.news-article__body > * + * { margin-top: 1rem; }
+.news-article__body > h2 { margin-top: 2.2rem; }
+.news-article__body > :first-child { margin-top: 1.4rem; }
+.news-article__body a:not(.text-link) { color: var(--red-ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 /* ==========================================================================
    03 Blog — クリップ留めのサムネイル
